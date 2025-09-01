@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+    <bean id="mongo" class="com.loose.coupling.MongoDataProvider"/>
+
+    <bean id="dataBase" class="com.loose.coupling.UserDataBaseProvider"/>
+
+    <bean id="userManagerMongo" class="com.loose.coupling.UserManager">
+        <constructor-arg ref="mongo"/>
+    </bean>
+
+    <bean id="userManagerDataBase" class="com.loose.coupling.UserManager">
+        <constructor-arg ref="dataBase"/>
+    </bean>
+
+</beans>
